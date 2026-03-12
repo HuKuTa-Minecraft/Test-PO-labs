@@ -1,0 +1,59 @@
+<body>
+
+<h1>Демо-магазин</h1>
+
+<input type="text" id="search" placeholder="Поиск товара">
+<button id="search_btn">Search</button>
+
+<div id="results">
+  <div class="product">
+    <span class="product_name">Наушники</span>
+    <button class="add_to_cart">В корзину</button>
+  </div>
+  <div class="product">
+    <span class="product_name">Книга</span>
+    <button class="add_to_cart">В корзину</button>
+  </div>
+  <div class="product">
+    <span class="product_name">Чашка</span>
+    <button class="add_to_cart">В корзину</button>
+  </div>
+  <div class="product">
+    <span class="product_name">Флешка</span>
+    <button class="add_to_cart">В корзину</button>
+  </div>
+</div>
+
+<div class="cart">
+    <h2>Корзина</h2>
+    <div id="cart_items"></div>
+</div>
+
+<script>
+document.getElementById("search_btn").onclick = function () {
+    let query = document.getElementById("search").value.toLowerCase();
+    let products = document.querySelectorAll(".product");
+    
+    products.forEach(p => {
+        let name = p.querySelector(".product_name").textContent.toLowerCase();
+        if(name.includes(query)) {
+            p.style.display = "block";
+        } else {
+            p.style.display = "none";
+        }
+    });
+
+    products.forEach(p => {
+        let btn = p.querySelector(".add_to_cart");
+        btn.onclick = function () {
+            let cart = document.getElementById("cart_items");
+            let new_item = document.createElement("div");
+            new_item.className = "cart_item";
+            new_item.textContent = p.querySelector(".product_name").textContent;
+            cart.appendChild(new_item);
+        };
+    });
+};
+</script>
+
+</body>
